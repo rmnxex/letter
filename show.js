@@ -138,7 +138,8 @@ function ready(label) {
 }
 
 function tick(now) {
-  const elapsed = now - started;
+  // A queued animation frame can have a timestamp older than the click that starts a scene.
+  const elapsed = Math.max(0, now - started);
   if (stage === 'letter') return;
   if (stage === 'heart') {
     const count = reducedMotion ? rows.length : Math.min(rows.length, Math.floor(elapsed / 75));
