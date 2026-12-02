@@ -31,9 +31,14 @@ main {
   font-size: .875rem;
 }
 
-.scene { width: min(100%, 840px, 121svh); text-align: center; }
+.scene {
+  width: min(100%, 840px, 121svh);
+  width: min(100%, 840px, calc((100svh - 9rem) * 1.3548));
+  text-align: center;
+}
 .art { display: block; width: 100%; padding: 0; background: transparent; border: 0; }
 .art:enabled { cursor: pointer; }
+.art:disabled { pointer-events: none; }
 .art:focus-visible, .sound:focus-visible, .next:focus-visible {
   outline: 2px solid #8fcaff;
   outline-offset: 4px;
@@ -50,6 +55,7 @@ canvas { display: block; width: 100%; height: auto; }
   cursor: pointer;
   font-size: .925rem;
 }
+.next:disabled { color: #d9cad3; cursor: default; pointer-events: none; }
 
 .letter { width: min(100%, 37rem); text-align: left; align-self: start; margin: clamp(2rem, 13vh, 8rem) auto 3rem; }
 .letter p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(1.1rem, 3vw, 1.4rem); line-height: 1.78; }
