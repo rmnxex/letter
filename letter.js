@@ -1,0 +1,1 @@
+window.letterText = "Baby,\n\nI love you so much. As long as there’s air in my lungs and my eyes can see, I’ll never stop loving you.\n\nMy love for you is stronger than anything on Earth. I’ll be yours for as long as the sun shines and the moon lights up our nights.\n\nAlways yours.";

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>A letter for you</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="frames.js"></script>
+  <script defer src="letter.js"></script>
+  <script defer src="show.js"></script>
+</head>
+<body>
+  <button class="sound" id="sound" type="button" aria-pressed="false">Play music</button>
+  <audio id="music" src="music.mp3" preload="auto" loop></audio>
+  <main>
+    <section class="scene" id="scene" aria-label="Animated gift">
+      <button id="art" class="art" type="button" aria-disabled="true" aria-label="Heart forming" disabled>
+        <canvas id="canvas" width="840" height="620" aria-hidden="true"></canvas>
+      </button>
+      <button id="next" class="next" type="button" hidden></button>
+      <noscript>This animation needs JavaScript.</noscript>
+    </section>
+    <section id="letter" class="letter" aria-label="Letter" hidden>
+      <p id="printed" aria-hidden="true"></p>
+      <p id="accessible-letter" class="screen-reader" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
