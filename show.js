@@ -134,6 +134,7 @@ function ready(label) {
   art.setAttribute('aria-disabled', 'false');
   art.setAttribute('aria-label', label);
   next.textContent = label;
+  next.disabled = false;
   next.hidden = false;
 }
 
@@ -150,7 +151,11 @@ function tick(now) {
     if (count === rows.length) ready('Open the heart');
   } else {
     const clip = assets[stage];
-    const index = reducedMotion ? clip.intro.length : Math.floor(elapsed * assets.fps / 1000);
+    const introSpeed = stage === 'bouquet' ? 1.35 : 1;
+    const frameTime = elapsed * assets.fps / 1000;
+    const introEnd = clip.intro.length / introSpeed;
+    const index = reducedMotion ? clip.intro.length : Math.floor(frameTime < introEnd
+      ? frameTime * introSpeed : clip.intro.length + frameTime - introEnd);
     const frame = index < clip.intro.length ? clip.intro[index] : clip.loop[(index - clip.intro.length) % clip.loop.length];
     if (frame !== lastFrame) {
       drawAscii(clip, frame);
@@ -191,7 +196,6 @@ function showLetter() {
 
 function advance() {
   if (!canAdvance) return;
-  if (!mutedByChoice && music.paused) playMusic();
   stage = { heart: 'ring', ring: 'bouquet', bouquet: 'letter' }[stage];
   canAdvance = false;
   lastFrame = null;
@@ -199,10 +203,16 @@ function advance() {
   art.disabled = true;
   art.setAttribute('aria-disabled', 'true');
   art.setAttribute('aria-label', stage === 'ring' ? 'Ring forming' : 'Bouquet growing');
-  next.hidden = true;
+  next.hidden = stage !== 'bouquet';
+  next.disabled = true;
+  if (stage === 'bouquet') next.textContent = 'Growing the bouquet…';
   if (stage === 'letter') showLetter();
 }
 
 art.addEventListener('click', advance);
 next.addEventListener('click', advance);
+document.addEventListener('click', event => {
+  if (event.target !== sound && !mutedByChoice && music.paused) playMusic();
+});
+playMusic();
 requestAnimationFrame(tick);
